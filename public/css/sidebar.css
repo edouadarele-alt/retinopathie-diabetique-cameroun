@@ -1,0 +1,940 @@
+/* sidebar.css - Styles responsifs sans dépendances externes */
+
+/* ===== VARIABLES GLOBALES MODE CLAIR/SOMBRE ===== */
+:root {
+    /* Mode clair (défaut) */
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --bg-header: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    --border-color: #e2e8f0;
+    --border-light: #f1f5f9;
+    --shadow: 0 2px 8px rgba(0,0,0,0.05);
+    --shadow-hover: 0 8px 20px rgba(0,0,0,0.08);
+    --input-bg: #ffffff;
+    --input-border: #e2e8f0;
+    --table-header: #f8fafc;
+    --table-hover: #f8fafc;
+    --modal-bg: #ffffff;
+    --modal-header-bg: #f8fafc;
+}
+
+/* Mode sombre - appliqué quand body a la classe dark-mode */
+body.dark-mode {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: #1e293b;
+    --bg-header: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border-color: #334155;
+    --border-light: #1e293b;
+    --shadow: 0 2px 8px rgba(0,0,0,0.2);
+    --shadow-hover: 0 8px 20px rgba(0,0,0,0.3);
+    --input-bg: #334155;
+    --input-border: #475569;
+    --table-header: #1e293b;
+    --table-hover: #334155;
+    --modal-bg: #1e293b;
+    --modal-header-bg: #0f172a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    display: flex;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    background: linear-gradient(180deg, #14162B 0%, #1E2142 100%);
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+body.dark-mode .sidebar {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+}
+
+/* Logo Section */
+.logo-section {
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+}
+
+/* Navigation Links */
+.nav-section {
+    padding: 1.5rem 1rem;
+    flex: 1;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    background: rgba(102, 126, 234, 0.2);
+    color: #FFFFFF;
+    transform: translateX(5px);
+}
+
+.nav-link.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.nav-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 1.125rem;
+}
+
+/* User Menu */
+.sidebar-profile {
+    padding: 1.5rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: auto;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    padding: 0.75rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.user-profile:hover {
+    background: rgba(102, 126, 234, 0.2);
+}
+
+.user-profile:hover .dropdown-icon {
+    transform: rotate(180deg);
+}
+
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.profile-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #FFFFFF;
+}
+
+.profile-role {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: capitalize;
+}
+
+.dropdown-icon {
+    color: rgba(255, 255, 255, 0.5);
+    transition: transform 0.2s;
+    font-size: 0.875rem;
+}
+
+.profile-dropdown-menu {
+    position: absolute;
+    bottom: 80px;
+    left: 1rem;
+    right: 1rem;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    box-shadow: var(--shadow-hover);
+    padding: 0.75rem 0;
+    display: none;
+    z-index: 100;
+}
+
+.profile-dropdown-menu.show {
+    display: block;
+    animation: slideUp 0.2s ease;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.profile-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.profile-dropdown-item:hover {
+    background: linear-gradient(135deg, #f6f8ff 0%, #f0f4ff 100%);
+    color: #667eea;
+}
+
+body.dark-mode .profile-dropdown-item:hover {
+    background: #334155;
+}
+
+.profile-dropdown-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 0.5rem 1rem;
+}
+
+/* Top Bar */
+.top-bar {
+    background: var(--bg-header);
+    position: fixed;
+    top: 0;
+    left: 260px;
+    right: 0;
+    height: 70px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.top-bar-left {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.breadcrumb {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.breadcrumb .page-name {
+    color: #667eea;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: auto;
+}
+
+/* Menu hamburger */
+.mobile-menu-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 8px;
+    display: none;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-menu-btn:hover {
+    background: var(--table-hover);
+    color: #667eea;
+}
+
+/* Search */
+.search-icon-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+}
+
+.search-icon-btn:hover {
+    background: var(--table-hover);
+    color: #667eea;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+}
+
+.search-bar {
+    position: relative;
+    width: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.search-bar.expanded {
+    width: 250px;
+    opacity: 1;
+    visibility: visible;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.625rem 1rem 0.625rem 2.5rem;
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    background: var(--input-bg);
+    font-size: 0.875rem;
+    color: var(--text-primary);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #667eea;
+    background: var(--input-bg);
+}
+
+.search-bar-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    pointer-events: none;
+}
+
+/* Notification */
+.notification-wrapper {
+    position: relative;
+}
+
+.notification-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--table-header);
+    border-radius: 10px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    position: relative;
+}
+
+.notification-icon:hover {
+    background: #667eea;
+    color: white;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff4757;
+    color: white;
+    font-size: 0.625rem;
+    font-weight: 600;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-dropdown {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 350px;
+    background: var(--bg-card);
+    border-radius: 12px;
+    box-shadow: var(--shadow-hover);
+    display: none;
+    z-index: 100;
+}
+
+.notification-dropdown.show {
+    display: block;
+    animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.notification-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notification-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.mark-read {
+    color: #667eea;
+    font-size: 0.75rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.notification-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.notification-item:hover {
+    background: var(--table-hover);
+}
+
+.notification-item.unread {
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.notification-icon-small {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+    font-size: 1rem;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-message {
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.notification-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.notification-footer {
+    padding: 1rem;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+}
+
+.view-all {
+    color: #667eea;
+    font-size: 0.875rem;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Overlay */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 45;
+}
+
+.overlay.show {
+    display: block;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    margin-top: 70px;
+    margin-left: 260px;
+    padding: 1.5rem;
+    min-height: calc(100vh - 70px);
+    background: var(--bg-primary);
+    transition: all 0.3s ease;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .sidebar { width: 240px; }
+    .top-bar { left: 240px; }
+    .main-content { margin-left: 240px; }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: 260px;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .top-bar {
+        left: 0;
+        padding: 0 1rem;
+        height: 60px;
+    }
+    .main-content {
+        margin-left: 0;
+        margin-top: 60px;
+        padding: 1rem;
+    }
+    .mobile-menu-btn { display: flex; }
+    .search-bar.expanded { width: 200px; }
+    .breadcrumb .page-name { font-size: 0.9rem; }
+    .notification-dropdown { width: 320px; right: 0; }
+}
+
+@media (max-width: 576px) {
+    .top-bar { padding: 0 0.75rem; }
+    .top-bar-right { gap: 0.5rem; }
+    .search-bar.expanded { width: 180px; }
+    .notification-dropdown { width: 300px; right: -20px; }
+    .main-content { padding: 0.75rem; }
+}
+
+@media (max-width: 480px) {
+    .sidebar { width: 280px; }
+    .search-bar.expanded { width: 160px; }
+    .notification-dropdown { width: 280px; right: -40px; }
+    .search-icon-btn, .notification-icon, .mobile-menu-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+    .search-input { padding: 0.5rem 0.75rem 0.5rem 2rem; font-size: 0.75rem; }
+    .breadcrumb .page-name { font-size: 0.8rem; }
+}
+
+@media (max-width: 360px) {
+    .search-bar.expanded { width: 140px; }
+    .notification-dropdown { width: 260px; right: -60px; }
+    .breadcrumb .page-name { font-size: 0.75rem; }
+}
+
+@media (min-width: 1440px) {
+    .sidebar { width: 280px; }
+    .top-bar { left: 280px; }
+    .main-content { margin-left: 280px; }
+    .search-bar.expanded { width: 300px; }
+    .container { max-width: 1600px; }
+}
+
+/* ============================================
+   STYLES GLOBAUX POUR LE MODE SOMBRE
+   Ces styles s'appliquent à TOUTES les pages
+   ============================================ */
+
+/* Cartes, conteneurs, formulaires */
+body.dark-mode .card,
+body.dark-mode .stat-card,
+body.dark-mode .settings-card,
+body.dark-mode .patients-table-wrapper,
+body.dark-mode .form-container,
+body.dark-mode .section-card,
+body.dark-mode .table-wrapper,
+body.dark-mode .patient-info-card,
+body.dark-mode .analysis-form-container,
+body.dark-mode .analysis-steps,
+body.dark-mode .results-container,
+body.dark-mode .progress-container,
+body.dark-mode .page-header {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
+}
+
+/* En-têtes de page */
+body.dark-mode .card-header,
+body.dark-mode .modal-header {
+    background-color: #0f172a !important;
+    border-bottom-color: #334155 !important;
+}
+
+/* Tableaux */
+body.dark-mode .patients-table th,
+body.dark-mode .data-table th {
+    background-color: #0f172a !important;
+    border-bottom-color: #334155 !important;
+}
+
+body.dark-mode .patients-table td,
+body.dark-mode .data-table td {
+    border-bottom-color: #334155 !important;
+}
+
+body.dark-mode .patients-table tbody tr:hover,
+body.dark-mode .data-table tbody tr:hover {
+    background-color: #334155 !important;
+}
+
+/* Champs de formulaire */
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea,
+body.dark-mode .form-control,
+body.dark-mode .search-input,
+body.dark-mode .filter-select,
+body.dark-mode .filter-input {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+}
+
+body.dark-mode input:focus,
+body.dark-mode select:focus,
+body.dark-mode textarea:focus {
+    border-color: #667eea !important;
+    outline: none !important;
+}
+
+/* Badges et statuts */
+body.dark-mode .status-badge.actif,
+body.dark-mode .status-actif {
+    background-color: #065f46 !important;
+}
+
+body.dark-mode .status-badge.inactif,
+body.dark-mode .status-inactif {
+    background-color: #7f1d1d !important;
+}
+
+body.dark-mode .status-badge.suivi,
+body.dark-mode .status-suivi {
+    background-color: #1e3a5f !important;
+}
+
+body.dark-mode .status-badge.urgent,
+body.dark-mode .status-urgent {
+    background-color: #7c2d12 !important;
+}
+
+body.dark-mode .diabete-badge.type-type-1 {
+    background-color: #1e3a5f !important;
+}
+
+body.dark-mode .diabete-badge.type-type-2 {
+    background-color: #4c1d95 !important;
+}
+
+/* Boutons */
+body.dark-mode .btn-secondary,
+body.dark-mode .btn-back,
+body.dark-mode .btn-cancel {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+}
+
+body.dark-mode .btn-secondary:hover {
+    background-color: #475569 !important;
+}
+
+body.dark-mode .btn-filter,
+body.dark-mode .btn-export,
+body.dark-mode .btn-action {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+}
+
+body.dark-mode .btn-filter:hover,
+body.dark-mode .btn-export:hover {
+    background-color: #475569 !important;
+}
+
+/* Modales */
+body.dark-mode .modal,
+body.dark-mode .modal-dialog,
+body.dark-mode .modal-content {
+    background-color: #1e293b !important;
+}
+
+body.dark-mode .modal-header {
+    background-color: #0f172a !important;
+    border-bottom-color: #334155 !important;
+}
+
+body.dark-mode .modal-footer {
+    background-color: #0f172a !important;
+    border-top-color: #334155 !important;
+}
+
+/* Alertes */
+body.dark-mode .alert-success {
+    background-color: #064e3b !important;
+    border-left-color: #10b981 !important;
+}
+
+body.dark-mode .alert-danger {
+    background-color: #7f1d1d !important;
+    border-left-color: #ef4444 !important;
+}
+
+/* Pagination */
+body.dark-mode .pagination-wrapper,
+body.dark-mode .pagination {
+    background-color: #0f172a !important;
+    border-top-color: #334155 !important;
+}
+
+body.dark-mode .pagination a,
+body.dark-mode .page-link,
+body.dark-mode .pagination-btn {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+}
+
+body.dark-mode .pagination a:hover,
+body.dark-mode .pagination-btn:hover {
+    background-color: #475569 !important;
+}
+
+body.dark-mode .pagination .active .page-link,
+body.dark-mode .active .page-number {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+}
+
+/* Panneaux de filtres */
+body.dark-mode .filters-section,
+body.dark-mode .filters-panel,
+body.dark-mode .filter-group {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+/* Zones d'upload */
+body.dark-mode .upload-area {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+}
+
+body.dark-mode .upload-area:hover {
+    background-color: #475569 !important;
+}
+
+/* Statistiques */
+body.dark-mode .stats-grid .stat-card {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+/* Dropdowns */
+body.dark-mode .dropdown-menu,
+body.dark-mode .profile-dropdown-menu {
+    background-color: #1e293b !important;
+}
+
+body.dark-mode .dropdown-item:hover,
+body.dark-mode .profile-dropdown-item:hover {
+    background-color: #334155 !important;
+}
+
+/* Notifications */
+body.dark-mode .notification-dropdown {
+    background-color: #1e293b !important;
+}
+
+body.dark-mode .notification-item {
+    border-bottom-color: #334155 !important;
+}
+
+body.dark-mode .notification-item:hover {
+    background-color: #334155 !important;
+}
+
+/* ============================================
+   CORRECTION : TOUS LES TEXTES EN BLANC EN MODE SOMBRE
+   ============================================ */
+
+/* Forcer tous les textes principaux en blanc */
+body.dark-mode,
+body.dark-mode .main-content,
+body.dark-mode .container,
+body.dark-mode .page-header,
+body.dark-mode .card,
+body.dark-mode .stat-card,
+body.dark-mode .patients-table-wrapper,
+body.dark-mode .table-wrapper,
+body.dark-mode .page-title,
+body.dark-mode .card-title,
+body.dark-mode .section-title,
+body.dark-mode .stat-title,
+body.dark-mode .stat-value,
+body.dark-mode .stat-number,
+body.dark-mode .patient-name,
+body.dark-mode .patient-details strong,
+body.dark-mode .patient-details small,
+body.dark-mode .breadcrumb,
+body.dark-mode .breadcrumb .page-name,
+body.dark-mode .page-description,
+body.dark-mode .stat-description,
+body.dark-mode label,
+body.dark-mode .form-label,
+body.dark-mode .info-label,
+body.dark-mode .patients-table td,
+body.dark-mode .data-table td,
+body.dark-mode .patients-table th,
+body.dark-mode .data-table th,
+body.dark-mode .status-badge,
+body.dark-mode .diabete-badge,
+body.dark-mode .patient-code,
+body.dark-mode .notification-message,
+body.dark-mode .notification-title,
+body.dark-mode .modal-body h4,
+body.dark-mode .modal-body p {
+    color: #ffffff !important;
+}
+
+/* Placeholders en gris clair */
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder,
+body.dark-mode .form-control::placeholder {
+    color: #cbd5e1 !important;
+}
+
+/* Liens de la sidebar */
+body.dark-mode .nav-link,
+body.dark-mode .nav-link span {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+body.dark-mode .nav-link.active,
+body.dark-mode .nav-link.active span {
+    color: #ffffff !important;
+}
+
+/* Profil dans la sidebar */
+body.dark-mode .profile-name,
+body.dark-mode .profile-role {
+    color: #ffffff !important;
+}
+
+/* Alertes - garder leurs couleurs spécifiques */
+body.dark-mode .alert-success,
+body.dark-mode .alert-success * {
+    color: #a7f3d0 !important;
+}
+
+body.dark-mode .alert-danger,
+body.dark-mode .alert-danger * {
+    color: #fecaca !important;
+}
+
+/* Boutons primaires - garder texte blanc */
+body.dark-mode .btn-primary,
+body.dark-mode .btn-primary *,
+body.dark-mode .btn-add-patient,
+body.dark-mode .btn-add-patient * {
+    color: #ffffff !important;
+}
+
+/* Icônes SVG */
+body.dark-mode svg {
+    color: inherit !important;
+}
